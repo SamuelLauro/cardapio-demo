@@ -37,6 +37,8 @@ document.addEventListener("alpine:init", () => {
     produtos: {}, // id -> produto, como veio de /api/cardapio
     adicionais: {}, // id -> adicional
     taxaEntrega: 0,
+    mesaToken: null, // preenchido no init quando o cardápio foi aberto pelo QR da mesa
+    chaveCarrinho: CHAVE_CARRINHO,
     carrinho: [], // [{ produto_id, quantidade, adicionais: [ids], observacao }]
     painel: null, // null | "produto" | "carrinho"
     etapa: "itens", // dentro do carrinho: "itens" -> "dados" -> "enviado"
@@ -58,11 +60,15 @@ document.addEventListener("alpine:init", () => {
     reais,
 
     async init() {
-      this.carrinho = ler(CHAVE_CARRINHO, []);
+      // Aberto pelo QR code da mesa? O template põe o token em data-mesa-token (Etapa 8).
+      this.mesaToken = this.$root.dataset.mesaToken || null;
+      // Carrinho da mesa separado do delivery: quem pediu em casa ontem não chega à mesa com ele.
+      this.chaveCarrinho = this.mesaToken ? CHAVE_CARRINHO + "-mesa" : CHAVE_CARRINHO;
+      this.carrinho = ler(this.chaveCarrinho, []);
       // Nome, telefone e endereço ficam lembrados para o próximo pedido; a observação não.
       Object.assign(this.cliente, ler(CHAVE_CLIENTE, {}), { observacao: "", troco_para: "" });
 
-      this.$watch("carrinho", (valor) => gravar(CHAVE_CARRINHO, valor));
+      this.$watch("carrinho", (valor) => gravar(this.chaveCarrinho, valor));
       this.$watch("cliente", ({ tipo, cliente_nome, cliente_telefone, endereco, forma_pagamento }) =>
         gravar(CHAVE_CLIENTE, { tipo, cliente_nome, cliente_telefone, endereco, forma_pagamento })
       );
@@ -204,6 +210,7 @@ document.addEventListener("alpine:init", () => {
     },
 
     get taxa() {
+      if (this.mesaToken) return 0; // pedido na mesa nunca tem taxa de entrega
       return this.cliente.tipo === "entrega" ? this.taxaEntrega : 0;
     },
 
@@ -213,6 +220,14 @@ document.addEventListener("alpine:init", () => {
 
     // --- Envio ---
 
+    corpoDoPedido() {
+      if (this.mesaToken) {
+        const { cliente_nome, observacao } = this.cliente;
+        return { mesa_token: this.mesaToken, cliente_nome, observacao, itens: this.carrinho };
+      }
+      return { ...this.cliente, itens: this.carrinho };
+    },
+
     async enviar() {
       this.enviando = true;
       this.erros = {};
@@ -221,14 +236,15 @@ document.addEventListener("alpine:init", () => {
         const resposta = await fetch("/api/pedidos", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...this.cliente, itens: this.carrinho }),
+          body: JSON.stringify(this.corpoDoPedido()),
         });
         const dados = await resposta.json();
         if (resposta.ok) {
           this.resultado = dados;
           this.carrinho = [];
           this.etapa = "enviado";
-          window.location.href = dados.whatsapp_url; // abre a conversa com a loja
+          // Delivery: abre a conversa com a loja. Mesa: o pedido já foi direto para a cozinha.
+          if (dados.whatsapp_url) window.location.href = dados.whatsapp_url;
         } else if (dados.erros) {
           this.erros = dados.erros;
           this.erroGeral = dados.erros.itens || dados.erros.geral || "Confira os campos destacados.";

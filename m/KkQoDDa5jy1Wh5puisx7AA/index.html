@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#362C1B">
+  <title>Sua lanchonete</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../static/css/app.css">
+  
+  <script>window.DEMO = {"whatsapp": "5561992255201", "raiz": "../../"};</script>
+  <script src="../../static/js/servidor_falso.js"></script>
+  <script src="../../static/js/carrinho.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.15.12/dist/cdn.min.js" defer></script>
+</head>
+<body class="min-h-screen">
+<div class="bg-primaria px-4 py-2 text-center text-sm font-semibold text-escuro">Demonstração do pedido na mesa: nada vai para a cozinha. <a href="../../mesas.html" class="underline">Outras mesas</a> · <a href="../../" class="underline">Delivery</a></div>
+  <div class="mx-auto max-w-xl bg-fundo-suave">
+    
+
+<div x-data="cardapio" @keydown.escape.window="fecharPainel()" data-mesa-token="KkQoDDa5jy1Wh5puisx7AA">
+  
+  <header class="rounded-b-[2rem] bg-escuro px-5 pt-6 pb-7 text-white">
+    <div class="flex items-center gap-4">
+      
+        
+        <span aria-hidden="true" class="grid size-16 flex-none place-items-center rounded-2xl bg-primaria font-placa text-3xl font-extrabold text-escuro">
+          S
+        </span>
+      
+      <div class="min-w-0">
+        <h1 class="font-placa text-[2.5rem] leading-none font-extrabold tracking-tight break-words">Sua lanchonete</h1>
+        <p class="mt-1.5 flex items-center gap-2 text-sm font-semibold">
+          
+            <span class="relative flex size-2.5" aria-hidden="true">
+              <span class="absolute inline-flex size-full animate-ping rounded-full bg-primaria opacity-75"></span>
+              <span class="relative inline-flex size-2.5 rounded-full bg-primaria"></span>
+            </span>
+            <span class="text-primaria">Aberto agora</span>
+          
+        </p>
+      </div>
+    </div>
+
+    <ul class="mt-5 flex flex-wrap gap-2 text-sm text-texto-apoio">
+      
+        <li class="rounded-full bg-primaria px-3.5 py-1.5 font-bold text-escuro">🪑 Mesa 1</li>
+        <li class="rounded-full bg-white/10 px-3 py-1.5">Peça por aqui e pague no caixa</li>
+      
+    </ul>
+  </header>
+
+  
+
+  
+    
+    <nav aria-label="Categorias" class="sticky top-0 z-10 bg-fundo-suave/85 backdrop-blur-md">
+      <ul class="flex gap-2 overflow-x-auto px-4 py-3 whitespace-nowrap [scrollbar-width:none]">
+        
+          <li>
+            <a href="#categoria-1"
+               class="block rounded-full bg-white px-4 py-2 text-sm font-semibold ring-1 ring-linha transition hover:bg-escuro hover:text-white hover:ring-escuro focus-visible:outline-3 focus-visible:outline-primaria">
+              Burgers
+            </a>
+          </li>
+        
+          <li>
+            <a href="#categoria-2"
+               class="block rounded-full bg-white px-4 py-2 text-sm font-semibold ring-1 ring-linha transition hover:bg-escuro hover:text-white hover:ring-escuro focus-visible:outline-3 focus-visible:outline-primaria">
+              Combos
+            </a>
+          </li>
+        
+          <li>
+            <a href="#categoria-3"
+               class="block rounded-full bg-white px-4 py-2 text-sm font-semibold ring-1 ring-linha transition hover:bg-escuro hover:text-white hover:ring-escuro focus-visible:outline-3 focus-visible:outline-primaria">
+              Porções
+            </a>
+          </li>
+        
+          <li>
+            <a href="#categoria-4"
+               class="block rounded-full bg-white px-4 py-2 text-sm font-semibold ring-1 ring-linha transition hover:bg-escuro hover:text-white hover:ring-escuro focus-visible:outline-3 focus-visible:outline-primaria">
+              Bebidas
+            </a>
+          </li>
+        
+      </ul>
+    </nav>
+
+    <main class="space-y-9 px-4 pt-4 pb-32">
+      
+        
+        <section id="categoria-1" class="scroll-mt-20" aria-labelledby="titulo-categoria-1">
+          <h2 id="titulo-categoria-1" class="mb-3 flex items-baseline gap-2 font-placa text-2xl font-extrabold tracking-tight">
+            Burgers
+            <span class="font-corpo text-sm font-semibold text-texto-suave">4</span>
+          </h2>
+          <ul class="space-y-3">
+            
+              
+              <li>
+                
+                <article class="group relative flex gap-3 rounded-3xl bg-white p-3 ring-1 ring-linha transition
+                                hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgb(54_44_27/0.35)] has-focus-visible:outline-3 has-focus-visible:outline-primaria
+                                ">
+                  <div class="flex min-w-0 flex-1 flex-col py-1 pl-1">
+                    <h3 class="text-[1.05rem] leading-snug font-bold">
+                      
+                        <button type="button" @click="abrirProduto(1)"
+                                class="cursor-pointer text-left outline-none after:absolute after:inset-0">Clássico da Casa</button>
+                      
+                    </h3>
+                    
+                      <p class="mt-1 line-clamp-2 text-sm text-texto-suave">Pão brioche, blend 160g, cheddar, alface, tomate e molho da casa.</p>
+                    
+                    <p class="mt-auto flex items-center gap-2 pt-3">
+                      <span class="font-placa text-lg font-bold">R$ 29,90</span>
+                      
+                      
+                        <span aria-hidden="true" class="ml-auto grid size-9 place-items-center rounded-full bg-primaria text-xl leading-none font-bold text-escuro transition group-hover:scale-110">+</span>
+                      
+                    </p>
+                  </div>
+                  
+                  
+                </article>
+              </li>
+            
+              
+              <li>
+                
+                <article class="group relative flex gap-3 rounded-3xl bg-white p-3 ring-1 ring-linha transition
+                                hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgb(54_44_27/0.35)] has-focus-visible:outline-3 has-focus-visible:outline-primaria
+                                ">
+                  <div class="flex min-w-0 flex-1 flex-col py-1 pl-1">
+                    <h3 class="text-[1.05rem] leading-snug font-bold">
+                      
+                        <button type="button" @click="abrirProduto(2)"
+                                class="cursor-pointer text-left outline-none after:absolute after:inset-0">Smash Duplo</button>
+                      
+                    </h3>
+                    
+                      <p class="mt-1 line-clamp-2 text-sm text-texto-suave">Dois smash de 90g, queijo prato derretido, cebola caramelizada e picles.</p>
+                    
+                    <p class="mt-auto flex items-center gap-2 pt-3">
+                      <span class="font-placa text-lg font-bold">R$ 34,90</span>
+                      
+                      
+                        <span aria-hidden="true" class="ml-auto grid size-9 place-items-center rounded-full bg-primaria text-xl leading-none font-bold text-escuro transition group-hover:scale-110">+</span>
+                      
+                    </p>
+                  </div>
+                  
+                  
+                </article>
+              </li>
+            
+              
+              <li>
+                
+                <article class="group relative flex gap-3 rounded-3xl bg-white p-3 ring-1 ring-linha transition
+                                hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgb(54_44_27/0.35)] has-focus-visible:outline-3 has-focus-visible:outline-primaria
+                                ">
+                  <div class="flex min-w-0 flex-1 flex-col py-1 pl-1">
+                    <h3 class="text-[1.05rem] leading-snug font-bold">
+                      
+                        <button type="button" @click="abrirProduto(3)"
+                                class="cursor-pointer text-left outline-none after:absolute after:inset-0">Bacon Crunch</button>
+                      
+                    </h3>
+                    
+                      <p class="mt-1 line-clamp-2 text-sm text-texto-suave">Blend 160g, bacon crocante, cheddar cremoso e maionese defumada.</p>
+                    
+                    <p class="mt-auto flex items-center gap-2 pt-3">
+                      <span class="font-placa text-lg font-bold">R$ 36,90</span>
+                      
+                      
+                        <span aria-hidden="true" class="ml-auto grid size-9 place-items-center rounded-full bg-primaria text-xl leading-none font-bold text-escuro transition group-hover:scale-110">+</span>
+                      
+                    </p>
+                  </div>
+                  
+                  
+                </article>
+              </li>
+            
+              
+              <li>
+                
+                <article class="group relative flex gap-3 rounded-3xl bg-white p-3 ring-1 ring-linha transition
+                                
+                                opacity-60">
+                  <div class="flex min-w-0 flex-1 flex-col py-1 pl-1">
+                    <h3 class="text-[1.05rem] leading-snug font-bold">
+                      
+                        Veggie da Horta
+                      
+                    </h3>
+                    
+                      <p class="mt-1 line-clamp-2 text-sm text-texto-suave">Burger de grão-de-bico, queijo coalho grelhado, rúcula e tomate seco.</p>
+                    
+                    <p class="mt-auto flex items-center gap-2 pt-3">
+                      <span class="font-placa text-lg font-bold">R$ 31,90</span>
+                      
+                        <span class="rounded-full bg-escuro px-2.5 py-0.5 text-xs font-bold tracking-wide text-white uppercase">Esgotado</span>
+                      
+                      
+                    </p>
+                  </div>
+                  
+                  
+                </article>
+              </li>
+            
+          </ul>
+        </section>
+      
+        
+        <section id="categoria-2" class="scroll-mt-20" aria-labelledby="titulo-categoria-2">
+          <h2 id="titulo-categoria-2" class="mb-3 flex items-baseline gap-2 font-placa text-2xl font-extrabold tracking-tight">
+            Combos
+            <span class="font-corpo text-sm font-semibold text-texto-suave">2</span>
+          </h2>
+          <ul class="space-y-3">
+            
+              
+              <li>
+                
+                <article class="group relative flex gap-3 rounded-3xl bg-white p-3 ring-1 ring-linha transition
+                                hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgb(54_44_27/0.35)] has-focus-visible:outline-3 has-focus-visible:outline-primaria
+                                ">
+                  <div class="flex min-w-0 flex-1 flex-col py-1 pl-1">
+                    <h3 class="text-[1.05rem] leading-snug font-bold">
+                      
+                        <button type="button" @click="abrirProduto(5)"
+                                class="cursor-pointer text-left outline-none after:absolute after:inset-0">Combo Clássico</button>
+                      
+                    </h3>
+                    
+                      <p class="mt-1 line-clamp-2 text-sm text-texto-suave">Clássico da Casa + fritas média + bebida.</p>
+                    
+                    <p class="mt-auto flex items-center gap-2 pt-3">
+                      <span class="font-placa text-lg font-bold">R$ 42,90</span>
+                      
+                      
+                        <span aria-hidden="true" class="ml-auto grid size-9 place-items-center rounded-full bg-primaria text-xl leading-none font-bold text-escuro transition group-hover:scale-110">+</span>
+                      
+                    </p>
+                  </div>
+                  
+                  
+                </article>
+              </li>
+            
+              
+              <li>
+                
+                <article class="group relative flex gap-3 rounded-3xl bg-white p-3 ring-1 ring-linha transition
+                                hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgb(54_44_27/0.35)] has-focus-visible:outline-3 has-focus-visible:outline-primaria
+                                ">
+                  <div class="flex min-w-0 flex-1 flex-col py-1 pl-1">
+                    <h3 class="text-[1.05rem] leading-snug font-bold">
+                      
+                        <button type="button" @click="abrirProduto(6)"
+                                class="cursor-pointer text-left outline-none after:absolute after:inset-0">Combo Smash</button>
+                      
+                    </h3>
+                    
+                      <p class="mt-1 line-clamp-2 text-sm text-texto-suave">Smash Duplo + fritas média + bebida.</p>
+                    
+                    <p class="mt-auto flex items-center gap-2 pt-3">
+                      <span class="font-placa text-lg font-bold">R$ 47,90</span>
+                      
+                      
+                        <span aria-hidden="true" class="ml-auto grid size-9 place-items-center rounded-full bg-primaria text-xl leading-none font-bold text-escuro transition group-hover:scale-110">+</span>
+                      
+                    </p>
+                  </div>
+                  
+                  
+                </article>
+              </li>
+            
+          </ul>
+        </section>
+      
+        
+        <section id="categoria-3" class="scroll-mt-20" aria-labelledby="titulo-categoria-3">
+          <h2 id="titulo-categoria-3" class="mb-3 flex items-baseline gap-2 font-placa text-2xl font-extrabold tracking-tight">
+            Porções
+            <span class="font-corpo text-sm font-semibold text-texto-suave">3</span>
+          </h2>
+          <ul class="space-y-3">
+            
+              
+              <li>
+                
+                <article class="group relative flex gap-3 rounded-3xl bg-white p-3 ring-1 ring-linha transition
+                                hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgb(54_44_27/0.35)] has-focus-visible:outline-3 has-focus-visible:outline-primaria
+                                ">
+                  <div class="flex min-w-0 flex-1 flex-col py-1 pl-1">
+                    <h3 class="text-[1.05rem] leading-snug font-bold">
+                      
+                        <button type="button" @click="abrirProduto(7)"
+                                class="cursor-pointer text-left outline-none after:absolute after:inset-0">Fritas da Casa</button>
+                      
+                    </h3>
+                    
+                      <p class="mt-1 line-clamp-2 text-sm text-texto-suave">Batata rústica com páprica e sal grosso (300g).</p>
+                    
+                    <p class="mt-auto flex items-center gap-2 pt-3">
+                      <span class="font-placa text-lg font-bold">R$ 18,00</span>
+                      
+                      
+                        <span aria-hidden="true" class="ml-auto grid size-9 place-items-center rounded-full bg-primaria text-xl leading-none font-bold text-escuro transition group-hover:scale-110">+</span>
+                      
+                    </p>
+                  </div>
+                  
+                  
+                </article>
+              </li>
+            
+              
+              <li>
+                
+                <article class="group relative flex gap-3 rounded-3xl bg-white p-3 ring-1 ring-linha transition
+                                hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgb(54_44_27/0.35)] has-focus-visible:outline-3 has-focus-visible:outline-primaria
+                                ">
+                  <div class="flex min-w-0 flex-1 flex-col py-1 pl-1">
+                    <h3 class="text-[1.05rem] leading-snug font-bold">
+                      
+                        <button type="button" @click="abrirProduto(8)"
+                                class="cursor-pointer text-left outline-none after:absolute after:inset-0">Fritas com Cheddar e Bacon</button>
+                      
+                    </h3>
+                    
+                      <p class="mt-1 line-clamp-2 text-sm text-texto-suave">Porção para dividir (400g).</p>
+                    
+                    <p class="mt-auto flex items-center gap-2 pt-3">
+                      <span class="font-placa text-lg font-bold">R$ 27,00</span>
+                      
+                      
+                        <span aria-hidden="true" class="ml-auto grid size-9 place-items-center rounded-full bg-primaria text-xl leading-none font-bold text-escuro transition group-hover:scale-110">+</span>
+                      
+                    </p>
+                  </div>
+                  
+                  
+                </article>
+              </li>
+            
+              
+              <li>
+                
+                <article class="group relative flex gap-3 rounded-3xl bg-white p-3 ring-1 ring-linha transition
+                                hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgb(54_44_27/0.35)] has-focus-visible:outline-3 has-focus-visible:outline-primaria
+                                ">
+                  <div class="flex min-w-0 flex-1 flex-col py-1 pl-1">
+                    <h3 class="text-[1.05rem] leading-snug font-bold">
+                      
+                        <button type="button" @click="abrirProduto(9)"
+                                class="cursor-pointer text-left outline-none after:absolute after:inset-0">Onion Rings</button>
+                      
+                    </h3>
+                    
+                      <p class="mt-1 line-clamp-2 text-sm text-texto-suave">Anéis de cebola empanados e crocantes (250g).</p>
+                    
+                    <p class="mt-auto flex items-center gap-2 pt-3">
+                      <span class="font-placa text-lg font-bold">R$ 22,00</span>
+                      
+                      
+                        <span aria-hidden="true" class="ml-auto grid size-9 place-items-center rounded-full bg-primaria text-xl leading-none font-bold text-escuro transition group-hover:scale-110">+</span>
+                      
+                    </p>
+                  </div>
+                  
+                  
+                </article>
+              </li>
+            
+          </ul>
+        </section>
+      
+        
+        <section id="categoria-4" class="scroll-mt-20" aria-labelledby="titulo-categoria-4">
+          <h2 id="titulo-categoria-4" class="mb-3 flex items-baseline gap-2 font-placa text-2xl font-extrabold tracking-tight">
+            Bebidas
+            <span class="font-corpo text-sm font-semibold text-texto-suave">3</span>
+          </h2>
+          <ul class="space-y-3">
+            
+              
+              <li>
+                
+                <article class="group relative flex gap-3 rounded-3xl bg-white p-3 ring-1 ring-linha transition
+                                hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgb(54_44_27/0.35)] has-focus-visible:outline-3 has-focus-visible:outline-primaria
+                                ">
+                  <div class="flex min-w-0 flex-1 flex-col py-1 pl-1">
+                    <h3 class="text-[1.05rem] leading-snug font-bold">
+                      
+                        <button type="button" @click="abrirProduto(10)"
+                                class="cursor-pointer text-left outline-none after:absolute after:inset-0">Refrigerante Lata</button>
+                      
+                    </h3>
+                    
+                      <p class="mt-1 line-clamp-2 text-sm text-texto-suave">Coca-Cola, Coca Zero ou Guaraná. 350ml.</p>
+                    
+                    <p class="mt-auto flex items-center gap-2 pt-3">
+                      <span class="font-placa text-lg font-bold">R$ 6,50</span>
+                      
+                      
+                        <span aria-hidden="true" class="ml-auto grid size-9 place-items-center rounded-full bg-primaria text-xl leading-none font-bold text-escuro transition group-hover:scale-110">+</span>
+                      
+                    </p>
+                  </div>
+                  
+                  
+                </article>
+              </li>
+            
+              
+              <li>
+                
+                <article class="group relative flex gap-3 rounded-3xl bg-white p-3 ring-1 ring-linha transition
+                                hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgb(54_44_27/0.35)] has-focus-visible:outline-3 has-focus-visible:outline-primaria
+                                ">
+                  <div class="flex min-w-0 flex-1 flex-col py-1 pl-1">
+                    <h3 class="text-[1.05rem] leading-snug font-bold">
+                      
+                        <button type="button" @click="abrirProduto(11)"
+                                class="cursor-pointer text-left outline-none after:absolute after:inset-0">Suco Natural</button>
+                      
+                    </h3>
+                    
+                      <p class="mt-1 line-clamp-2 text-sm text-texto-suave">Laranja, limão ou maracujá. 400ml.</p>
+                    
+                    <p class="mt-auto flex items-center gap-2 pt-3">
+                      <span class="font-placa text-lg font-bold">R$ 9,00</span>
+                      
+                      
+                        <span aria-hidden="true" class="ml-auto grid size-9 place-items-center rounded-full bg-primaria text-xl leading-none font-bold text-escuro transition group-hover:scale-110">+</span>
+                      
+                    </p>
+                  </div>
+                  
+                  
+                </article>
+              </li>
+            
+              
+              <li>
+                
+                <article class="group relative flex gap-3 rounded-3xl bg-white p-3 ring-1 ring-linha transition
+                                hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgb(54_44_27/0.35)] has-focus-visible:outline-3 has-focus-visible:outline-primaria
+                                ">
+                  <div class="flex min-w-0 flex-1 flex-col py-1 pl-1">
+                    <h3 class="text-[1.05rem] leading-snug font-bold">
+                      
+                        <button type="button" @click="abrirProduto(12)"
+                                class="cursor-pointer text-left outline-none after:absolute after:inset-0">Milkshake de Ovomaltine</button>
+                      
+                    </h3>
+                    
+                      <p class="mt-1 line-clamp-2 text-sm text-texto-suave">500ml, com chantilly.</p>
+                    
+                    <p class="mt-auto flex items-center gap-2 pt-3">
+                      <span class="font-placa text-lg font-bold">R$ 19,90</span>
+                      
+                      
+                        <span aria-hidden="true" class="ml-auto grid size-9 place-items-center rounded-full bg-primaria text-xl leading-none font-bold text-escuro transition group-hover:scale-110">+</span>
+                      
+                    </p>
+                  </div>
+                  
+                  
+                </article>
+              </li>
+            
+          </ul>
+        </section>
+      
+    </main>
+  
+
+  
+  <div x-show="quantidadeTotal > 0 && !painel" x-cloak
+       x-transition:enter="transition duration-200" x-transition:enter-start="translate-y-4 opacity-0"
+       x-transition:leave="transition duration-150" x-transition:leave-end="translate-y-4 opacity-0"
+       class="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <button type="button" @click="abrirCarrinho()"
+            class="flex w-full items-center justify-between rounded-full bg-escuro py-2.5 pr-6 pl-2.5 font-bold text-white shadow-[0_16px_32px_-12px_rgb(54_44_27/0.6)] transition active:scale-[0.98] focus-visible:outline-3 focus-visible:outline-primaria">
+      <span class="flex items-center gap-3">
+        <span class="grid size-10 place-items-center rounded-full bg-primaria text-escuro" x-text="quantidadeTotal"></span>
+        Ver carrinho
+      </span>
+      <span x-text="reais(subtotal)"></span>
+    </button>
+  </div>
+
+  
+  <div x-show="painel" x-cloak x-transition.opacity @click="fecharPainel()" class="fixed inset-0 z-30 bg-escuro/60 backdrop-blur-[2px]"></div>
+
+  
+  <template x-if="painel === 'produto' && escolha">
+    <section role="dialog" aria-modal="true" aria-labelledby="titulo-escolha"
+             class="fixed inset-x-0 bottom-0 z-40 mx-auto flex max-h-[92dvh] max-w-xl flex-col rounded-t-[1.75rem] bg-white">
+      <div class="mx-auto mt-2.5 h-1.5 w-10 flex-none rounded-full bg-linha" aria-hidden="true"></div>
+      <div class="overflow-y-auto px-5 pt-3 pb-2">
+        <div class="flex items-start justify-between gap-3">
+          <h2 id="titulo-escolha" class="font-placa text-2xl font-extrabold tracking-tight" x-text="escolha.produto.nome"></h2>
+          <button type="button" @click="fecharPainel()" aria-label="Fechar"
+                  class="-mt-1 -mr-1 grid size-11 flex-none place-items-center rounded-full bg-fundo-suave text-2xl transition hover:bg-linha">×</button>
+        </div>
+        <img x-show="escolha.produto.foto_url" :src="escolha.produto.foto_url" alt=""
+             class="mt-3 aspect-video w-full rounded-2xl object-cover">
+        <p x-show="escolha.produto.descricao" x-text="escolha.produto.descricao" class="mt-3 text-texto-suave"></p>
+        <p class="mt-2 font-placa text-xl font-bold" x-text="reais(Math.round(escolha.produto.preco * 100))"></p>
+
+        <template x-for="grupo in escolha.produto.grupos" :key="grupo.id">
+          <fieldset class="mt-6">
+            <legend class="flex w-full items-center justify-between rounded-xl bg-fundo-suave px-3.5 py-2.5">
+              <span class="font-bold" x-text="grupo.nome"></span>
+              <span class="text-sm font-semibold"
+                    :class="grupo.min_escolhas > 0 && quantosNoGrupo(grupo) < grupo.min_escolhas ? 'rounded-full bg-escuro px-2.5 py-0.5 text-white' : 'text-texto-suave'"
+                    x-text="regraDoGrupo(grupo)"></span>
+            </legend>
+            <template x-for="adicional in grupo.adicionais" :key="adicional.id">
+              <label class="flex min-h-12 cursor-pointer items-center gap-3 border-b border-linha px-1 py-2.5 has-disabled:cursor-not-allowed has-disabled:opacity-50">
+                <input :type="grupo.max_escolhas === 1 ? 'radio' : 'checkbox'" :name="'grupo-' + grupo.id"
+                       :checked="marcado(adicional)" :disabled="bloqueado(grupo, adicional)"
+                       @change="alternar(grupo, adicional)" class="size-5 accent-primaria">
+                <span class="flex-1" x-text="adicional.nome"></span>
+                <span x-show="Number(adicional.preco) > 0" class="text-sm font-semibold"
+                      x-text="'+ ' + reais(Math.round(adicional.preco * 100))"></span>
+              </label>
+            </template>
+          </fieldset>
+        </template>
+
+        <label class="mt-6 block">
+          <span class="font-bold">Alguma observação?</span>
+          <textarea x-model="escolha.observacao" maxlength="200" rows="2" placeholder="Ex.: sem cebola"
+                    class="mt-1.5 w-full rounded-xl border border-borda bg-white p-3"></textarea>
+        </label>
+      </div>
+
+      <div class="flex items-center gap-3 border-t border-linha p-4">
+        <div class="flex items-center rounded-full bg-fundo-suave">
+          <button type="button" @click="escolha.quantidade = Math.max(1, escolha.quantidade - 1)" aria-label="Diminuir"
+                  class="size-11 rounded-full text-xl font-bold">−</button>
+          <span class="w-7 text-center font-bold" x-text="escolha.quantidade" aria-live="polite"></span>
+          <button type="button" @click="escolha.quantidade = Math.min(50, escolha.quantidade + 1)" aria-label="Aumentar"
+                  class="size-11 rounded-full text-xl font-bold">+</button>
+        </div>
+        <button type="button" @click="adicionarAoCarrinho()" :disabled="!escolhaCompleta"
+                class="flex flex-1 items-center justify-between rounded-full bg-primaria px-5 py-3 font-bold text-escuro transition active:scale-[0.98] disabled:opacity-50">
+          <span x-text="escolhaCompleta ? 'Adicionar' : 'Faça suas escolhas'"></span>
+          <span x-text="reais(totalDaEscolha)"></span>
+        </button>
+      </div>
+    </section>
+  </template>
+
+  
+  <template x-if="painel === 'carrinho'">
+    <section role="dialog" aria-modal="true" aria-labelledby="titulo-carrinho"
+             class="fixed inset-x-0 bottom-0 z-40 mx-auto flex max-h-[92dvh] max-w-xl flex-col rounded-t-[1.75rem] bg-white">
+      <div class="mx-auto mt-2.5 h-1.5 w-10 flex-none rounded-full bg-linha" aria-hidden="true"></div>
+      <div class="flex items-center justify-between gap-3 px-5 pt-3">
+        <button type="button" x-show="etapa === 'dados'" @click="etapa = 'itens'"
+                class="-ml-2 rounded-full px-3 py-2 font-semibold hover:bg-fundo-suave">← Voltar</button>
+        <h2 id="titulo-carrinho" class="font-placa text-2xl font-extrabold tracking-tight"
+            x-text="{ itens: 'Seu pedido', dados: 'Finalizar', enviado: 'Pedido enviado' }[etapa]"></h2>
+        <button type="button" @click="fecharPainel()" aria-label="Fechar"
+                class="-mr-1 ml-auto grid size-11 flex-none place-items-center rounded-full bg-fundo-suave text-2xl transition hover:bg-linha">×</button>
+      </div>
+
+      
+      <template x-if="etapa === 'itens'">
+        <div class="flex min-h-0 flex-col">
+          <ul class="overflow-y-auto px-5">
+            <template x-for="(item, indice) in carrinho" :key="indice">
+              <li class="flex items-start gap-3 border-b border-linha py-3.5">
+                <div class="min-w-0 flex-1">
+                  <p class="font-bold" x-text="nomeDoItem(item)"></p>
+                  <p x-show="item.adicionais.length" class="text-sm text-texto-suave" x-text="nomesDosAdicionais(item)"></p>
+                  <p x-show="item.observacao" class="text-sm text-texto-suave" x-text="'Obs.: ' + item.observacao"></p>
+                  <p class="mt-1 font-semibold" x-text="reais(precoDoItem(item))"></p>
+                </div>
+                <div class="flex items-center rounded-full bg-fundo-suave">
+                  <button type="button" @click="mudarQuantidade(indice, -1)" class="size-10 rounded-full text-lg font-bold"
+                          :aria-label="item.quantidade === 1 ? 'Remover' : 'Diminuir'" x-text="item.quantidade === 1 ? '🗑' : '−'"></button>
+                  <span class="w-6 text-center font-bold" x-text="item.quantidade"></span>
+                  <button type="button" @click="mudarQuantidade(indice, 1)" class="size-10 rounded-full text-lg font-bold" aria-label="Aumentar">+</button>
+                </div>
+              </li>
+            </template>
+          </ul>
+          <div class="border-t border-linha p-4">
+            <p class="mb-3 flex justify-between px-1 font-semibold"><span>Subtotal</span><span x-text="reais(subtotal)"></span></p>
+            <button type="button" @click="etapa = 'dados'"
+                    class="w-full rounded-full bg-primaria px-5 py-3.5 font-bold text-escuro transition active:scale-[0.98]">Continuar</button>
+          </div>
+        </div>
+      </template>
+
+      
+      
+      <template x-if="etapa === 'dados'">
+        <form @submit.prevent="enviar()" class="flex min-h-0 flex-col" novalidate>
+          <div class="space-y-5 overflow-y-auto px-5 pt-3 pb-2">
+            <p class="rounded-xl bg-fundo-suave p-3 text-sm">
+              🪑 Pedido para a <strong>Mesa 1</strong>. Você paga no caixa ou por Pix depois.
+            </p>
+            <label class="block">
+              <span class="font-bold">Seu nome <span class="font-normal text-texto-suave">(opcional)</span></span>
+              <input type="text" x-model="cliente.cliente_nome" autocomplete="given-name" maxlength="120"
+                     placeholder="Para chamarmos quando ficar pronto"
+                     class="mt-1.5 w-full rounded-xl border border-borda bg-white p-3" :aria-invalid="!!erros.cliente_nome">
+              <span x-show="erros.cliente_nome" x-text="erros.cliente_nome" class="mt-1 block text-sm font-semibold text-red-700"></span>
+            </label>
+            <label class="block">
+              <span class="font-bold">Observação do pedido</span>
+              <textarea x-model="cliente.observacao" rows="2" maxlength="300" placeholder="Opcional"
+                        class="mt-1.5 w-full rounded-xl border border-borda bg-white p-3"></textarea>
+            </label>
+          </div>
+
+          <div class="border-t border-linha p-4">
+            <p class="mb-3 flex justify-between px-1 font-placa text-xl font-bold"><span>Total</span><span x-text="reais(total)"></span></p>
+            <p x-show="erroGeral" x-text="erroGeral" role="alert" class="mb-3 rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-800"></p>
+            <button type="submit" :disabled="enviando"
+                    class="w-full rounded-full bg-primaria px-5 py-3.5 font-bold text-escuro transition active:scale-[0.98] disabled:opacity-50"
+                    x-text="enviando ? 'Enviando...' : 'Enviar pedido para a cozinha'"></button>
+          </div>
+        </form>
+      </template>
+
+      
+
+      
+      <template x-if="etapa === 'enviado' && resultado">
+        <div class="p-5 text-center">
+          <p class="text-sm font-semibold tracking-wide text-texto-suave uppercase">Código do pedido</p>
+          <p class="mt-1 inline-block rounded-2xl bg-fundo-suave px-5 py-2 font-placa text-4xl font-extrabold tracking-tight" x-text="resultado.codigo"></p>
+          
+            <p class="mt-4">Seu pedido foi para a cozinha! 🍔</p>
+            <p class="mt-1 text-texto-suave">Quando quiser pagar, vá ao caixa e informe o código.</p>
+            <button type="button" @click="fecharPainel()"
+                    class="mt-5 block w-full rounded-full bg-primaria px-5 py-3.5 font-bold text-escuro transition active:scale-[0.98]">Pedir mais alguma coisa</button>
+          
+        </div>
+      </template>
+    </section>
+  </template>
+
+  <p x-show="erroDoCardapio" x-cloak x-text="erroDoCardapio" role="alert"
+     class="fixed inset-x-4 bottom-4 z-20 mx-auto max-w-xl rounded-2xl bg-red-700 p-3 text-center text-sm font-semibold text-white"></p>
+</div>
+
+  </div>
+</body>
+</html>

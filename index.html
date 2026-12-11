@@ -11,16 +11,17 @@
   
   <link rel="stylesheet" href="static/css/app.css">
   
-  <script>window.DEMO = {"whatsapp": "5561992255201"};</script>
+  <script>window.DEMO = {"whatsapp": "5561992255201", "raiz": ""};</script>
   <script src="static/js/servidor_falso.js"></script>
   <script src="static/js/carrinho.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.15.12/dist/cdn.min.js" defer></script>
 </head>
 <body class="min-h-screen">
-<div class="bg-primaria px-4 py-2 text-center text-sm font-semibold text-escuro">Demonstração: os pedidos não são processados, só abrem o WhatsApp com a mensagem pronta.</div>
+<div class="bg-primaria px-4 py-2 text-center text-sm font-semibold text-escuro">Demonstração: os pedidos não são processados, só abrem o WhatsApp com a mensagem pronta. <a href="mesas.html" class="underline">Ver o pedido na mesa (QR code)</a></div>
   <div class="mx-auto max-w-xl bg-fundo-suave">
     
-<div x-data="cardapio" @keydown.escape.window="fecharPainel()">
+
+<div x-data="cardapio" @keydown.escape.window="fecharPainel()" >
   
   <header class="rounded-b-[2rem] bg-escuro px-5 pt-6 pb-7 text-white">
     <div class="flex items-center gap-4">
@@ -46,12 +47,14 @@
 
     <ul class="mt-5 flex flex-wrap gap-2 text-sm text-texto-apoio">
       
-        <li class="rounded-full bg-white/10 px-3 py-1.5">🕒 Ter a dom · 18h às 23h30</li>
+        
+          <li class="rounded-full bg-white/10 px-3 py-1.5">🕒 Ter a dom · 18h às 23h30</li>
+        
+        <li class="rounded-full bg-white/10 px-3 py-1.5">
+          🛵 Entrega R$ 6,00
+        </li>
+        <li class="rounded-full bg-white/10 px-3 py-1.5">🛍️ Retirada sem taxa</li>
       
-      <li class="rounded-full bg-white/10 px-3 py-1.5">
-        🛵 Entrega R$ 6,00
-      </li>
-      <li class="rounded-full bg-white/10 px-3 py-1.5">🛍️ Retirada sem taxa</li>
     </ul>
   </header>
 
@@ -612,6 +615,7 @@
       </template>
 
       
+      
       <template x-if="etapa === 'dados'">
         <form @submit.prevent="enviar()" class="flex min-h-0 flex-col" novalidate>
           <div class="space-y-5 overflow-y-auto px-5 pt-3 pb-2">
@@ -690,13 +694,17 @@
       </template>
 
       
+
+      
       <template x-if="etapa === 'enviado' && resultado">
         <div class="p-5 text-center">
           <p class="text-sm font-semibold tracking-wide text-texto-suave uppercase">Código do pedido</p>
           <p class="mt-1 inline-block rounded-2xl bg-fundo-suave px-5 py-2 font-placa text-4xl font-extrabold tracking-tight" x-text="resultado.codigo"></p>
-          <p class="mt-4">Agora é só <strong>enviar a mensagem</strong> no WhatsApp para a loja receber.</p>
-          <a :href="resultado.whatsapp_url"
-             class="mt-5 block rounded-full bg-primaria px-5 py-3.5 font-bold text-escuro transition active:scale-[0.98]">Abrir o WhatsApp</a>
+          
+            <p class="mt-4">Agora é só <strong>enviar a mensagem</strong> no WhatsApp para a loja receber.</p>
+            <a :href="resultado.whatsapp_url"
+               class="mt-5 block rounded-full bg-primaria px-5 py-3.5 font-bold text-escuro transition active:scale-[0.98]">Abrir o WhatsApp</a>
+          
         </div>
       </template>
     </section>

@@ -2,10 +2,13 @@
 
 **Demo:** https://samuellauro.github.io/cardapio-demo/
 
-Versão estática de demonstração de um sistema de cardápio online para hamburgueria: o cliente monta o
-pedido pelo celular (com adicionais estilo iFood) e envia pelo WhatsApp da loja.
+Versão estática de demonstração de um sistema de cardápio online para hamburgueria:
 
-> Nesta demo nada é salvo: o pedido só abre o WhatsApp com a mensagem pronta.
+- **Delivery:** o cliente monta o pedido pelo celular (com adicionais estilo iFood) e envia pelo WhatsApp da loja.
+- **Na mesa:** cada mesa tem uma placa com QR code. O cliente escaneia, pede pelo celular e paga no caixa.
+  Veja as placas em [mesas.html](https://samuellauro.github.io/cardapio-demo/mesas.html).
+
+> Nesta demo nada é salvo: o pedido de delivery só abre o WhatsApp com a mensagem pronta, e o da mesa só mostra o código.
 > Quer testar o sistema completo, com painel admin, pedidos ao vivo, mesas com QR code e caixa?
 > Entre em contato comigo para receber um link de teste.
 
